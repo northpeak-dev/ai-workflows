@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI Workflows & Guardrails — AI-ready workflows with guardrails</title>
+<style>
+:root{
+  --bg:#F5F1E8; --card:#FBF8F2; --ink:#2C2825; --muted:#5E5750; --line:#E3DACB;
+  --sage:#5C7A67; --sage-d:#496352; --sage-bg:#EBF1EC; --terra:#B07454; --terra-d:#8E5A3E; --terra-bg:#F5EAE3;
+  --sand:#EFE8DB; --serif:"IBM Plex Serif",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --r:16px; --shadow:0 1px 2px rgba(44,40,37,.04),0 8px 24px rgba(44,40,37,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:var(--sage-d)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(36px,4.6vw,60px);line-height:1.08}
+h2{font-size:clamp(28px,3.2vw,40px);line-height:1.15}
+h3{font-size:22px;line-height:1.25}
+p{margin:0 0 14px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-d);margin:0 0 14px}
+.lead{font-size:19px;color:var(--muted);max-width:62ch}
+.muted{color:var(--muted)}
+.small{font-size:14px;color:var(--muted)}
+.ar{font-family:"IBM Plex Sans Arabic","Noto Sans Arabic",var(--sans)}
+
+/* internal review ribbon */
+.ribbon{background:var(--terra-bg);color:var(--terra-d);font-size:13px;text-align:center;padding:7px 16px;border-bottom:1px solid #E8D3C6;font-weight:500}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(245,241,232,.92);backdrop-filter:saturate(120%) blur(10px);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s}
+.hdr.scrolled{border-bottom-color:var(--line);box-shadow:0 6px 20px rgba(44,40,37,.04)}
+.hdr .wrap{display:flex;align-items:center;gap:24px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:18px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand .mark{width:30px;height:30px;border-radius:9px;background:var(--sage);display:grid;place-items:center;flex:none}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500;transition:color .2s}
+.nav a:hover{color:var(--ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:12px;font:600 16px/1.2 var(--sans);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .18s ease,background .18s,box-shadow .18s,border-color .18s,color .18s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--sage);color:#FBF8F2;box-shadow:0 2px 0 rgba(44,40,37,.08)}
+.btn-primary:hover{background:var(--sage-d);box-shadow:0 8px 18px rgba(92,122,103,.22)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--sage);background:var(--card)}
+.btn-dark{background:var(--ink);color:#FBF8F2}
+.btn-dark:hover{background:#1f1c1a}
+.lbl-m{display:none}
+.btn-sm{min-height:42px;padding:9px 16px;font-size:15px;border-radius:10px}
+.btn-block{width:100%}
+:focus-visible{outline:3px solid rgba(92,122,103,.55);outline-offset:3px;border-radius:8px}
+.link{color:var(--sage-d);font-weight:600;text-decoration:none;border-bottom:1.5px solid rgba(92,122,103,.35);transition:border-color .2s}
+.link:hover{border-color:var(--sage-d)}
+
+/* hero */
+.hero{padding:64px 0 48px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero h1{margin-bottom:22px}
+.hero h1 em{font-style:italic;color:var(--sage-d)}
+.hero .sub{font-size:19px;color:var(--muted);max-width:58ch;margin-bottom:28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:20px}
+.secure-hero{margin:-8px 0 16px;font-size:13.5px;color:var(--muted)}
+.pay-note.secure{color:var(--muted);font-weight:500}
+.trustline{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px;color:var(--muted);margin:0;padding:0;list-style:none}
+.trustline li{display:flex;align-items:center;gap:7px}
+.trustline li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sage);flex:none}
+.lang{margin-top:12px}
+
+/* hero proof card */
+.proof{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.proof-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.proof-top b{font-size:14.5px}
+.badge{display:inline-flex;max-width:100%;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:var(--terra-bg);color:var(--terra-d);border:1px solid #E8D3C6;white-space:nowrap}
+.proof-body{display:grid;grid-template-columns:1fr 1fr}
+.mini{padding:16px 16px 18px}
+.mini + .mini{border-left:1px solid var(--line);background:var(--sage-bg)}
+.mini h4{font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.mini.before h4{color:var(--terra-d)}
+.mini.after h4{color:var(--sage-d)}
+.mini ol{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.mini li{font-size:13.5px;line-height:1.35;padding:7px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.mini.after li{background:#FBF8F2;border-color:#D5E0D7}
+.mini li.gate{border-color:var(--sage);border-left:3px solid var(--sage);font-weight:600}
+.proof-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid var(--line);font-size:13.5px}
+
+/* sections */
+section{padding:80px 0}
+.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:720px;margin-bottom:40px}
+.sec-head h2{margin-bottom:14px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+
+/* before after */
+.ba-tools{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.seg{display:inline-flex;background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;font:600 15px var(--sans);color:var(--muted);padding:9px 18px;border-radius:9px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(44,40,37,.1)}
+.seg button[data-view="before"][aria-pressed="true"]{color:var(--terra-d)}
+.seg button[data-view="after"][aria-pressed="true"]{color:var(--sage-d)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:22px;transition:grid-template-columns .3s}
+.ba-col{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:opacity .25s,transform .25s}
+.alt .ba-col,.alt .proof{background:var(--bg)}
+.ba-col header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.ba-col header .tag{font-family:var(--mono);font-size:12px;padding:3px 8px;border-radius:6px;font-weight:500}
+.ba-col.before header .tag{background:var(--terra-bg);color:var(--terra-d)}
+.ba-col.after header .tag{background:var(--sage-bg);color:var(--sage-d)}
+.ba-col h3{font-size:21px}
+.ba-col ul{margin:0;padding:18px 22px 22px;list-style:none;display:grid;gap:12px}
+.ba-col li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.ba-col li .ic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;margin-top:2px}
+.before li .ic{background:var(--terra-bg);color:var(--terra-d)}
+.after li .ic{background:var(--sage-bg);color:var(--sage-d)}
+.ba-col.after{border-color:#CFDCD2}
+.ba-col.before{border-color:#E6D2C6}
+.ba[data-view="before"]{grid-template-columns:1fr}
+.ba[data-view="after"]{grid-template-columns:1fr}
+.ba[data-view="before"] .after,.ba[data-view="after"] .before{display:none}
+.ba[data-view="before"] .ba-col ul,.ba[data-view="after"] .ba-col ul{grid-template-columns:1fr 1fr;column-gap:28px}
+.sample-note{margin-top:18px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.incl{margin-top:26px;padding:18px 22px;border:1px dashed #D3C7B4;border-radius:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.incl b{font-size:15px;margin-right:6px}
+.chip{font-size:14px;padding:5px 12px;border-radius:999px;background:var(--sand);border:1px solid var(--line)}
+
+/* diagram */
+.diagram{margin-top:44px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 26px 20px}
+.alt .diagram{background:var(--bg)}
+.diagram h3{margin-bottom:4px}
+.diagram svg{display:block;width:100%;height:auto;margin-top:14px}
+.diagram .m-only{display:none}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.alt .card{background:var(--bg)}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#D3C7B4}
+.card h3{margin-bottom:10px}
+.ticks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.ticks li{position:relative;padding-left:28px;font-size:16px}
+.ticks li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:var(--sage-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5' fill='none' stroke='%235C7A67' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* artifacts */
+.arts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.art{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
+.art:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#CFDCD2}
+.art .thumb{height:150px;background:var(--sand);border-bottom:1px solid var(--line);padding:16px 18px;position:relative;overflow:hidden}
+.art .thumb svg{width:100%;height:100%}
+.art .body{padding:18px 20px 20px}
+.art .num{font-family:var(--mono);font-size:12px;color:var(--terra-d);letter-spacing:.06em}
+.art h3{font-size:19px;margin:4px 0 6px}
+.art p{font-size:15px;color:var(--muted);margin:0}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s}
+.steps li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px 20px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sage);color:#FBF8F2;font:600 15px var(--sans);margin-bottom:14px}
+.steps li::after{content:"";position:absolute;top:38px;left:60px;right:-12px;height:1.5px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font-size:16.5px;margin-bottom:6px}
+.steps span{font-size:14.5px;color:var(--muted);line-height:1.5;display:block}
+.async{margin-top:26px;display:inline-flex;gap:10px;align-items:center;background:var(--sage-bg);border:1px solid #D5E0D7;color:var(--sage-d);padding:10px 16px;border-radius:12px;font-weight:500;font-size:15px}
+
+/* intake gate */
+.intake{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.panel h3{margin-bottom:6px}
+.fields{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;counter-reset:f}
+.fields li{counter-increment:f;font-size:15px;display:flex;gap:9px;align-items:baseline}
+.fields li::before{content:counter(f);font-family:var(--mono);font-size:12px;color:var(--terra-d);min-width:16px}
+.gate{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;counter-reset:g}
+.gate li{counter-increment:g;display:grid;grid-template-columns:30px 1fr;gap:12px}
+.gate li::before{content:counter(g);width:30px;height:30px;border-radius:9px;background:var(--sage-bg);color:var(--sage-d);display:grid;place-items:center;font-weight:600;font-size:14px}
+.gate b{display:block;font-size:16px}
+.gate span{font-size:14.5px;color:var(--muted)}
+.sipoc{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.sipoc span{font-family:var(--mono);font-size:12.5px;padding:4px 10px;border-radius:7px;background:var(--sand);border:1px solid var(--line)}
+
+/* ladder / pricing */
+.ladder{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:28px;font-size:14.5px}
+.ladder .st{padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.ladder .st.free{background:var(--sage-bg);border-color:#D5E0D7;color:var(--sage-d);font-weight:600}
+.ladder .arr{color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 26px;display:flex;flex-direction:column;position:relative;transition:transform .2s,box-shadow .2s}
+.alt .plan{background:var(--bg)}
+.plan:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.plan.featured{border:2px solid var(--sage);padding:27px 25px}
+.plan .flag{position:absolute;top:-13px;left:24px;background:var(--sage);color:#FBF8F2;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+.plan .step{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.plan h3{font-size:23px;margin:4px 0 14px}
+.price{font-family:var(--serif);font-size:32px;line-height:1.1}
+.price small{font-family:var(--sans);font-size:14px;color:var(--muted);margin-left:4px}
+.draft{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:var(--terra-d);background:var(--terra-bg);border:1px solid #E8D3C6;border-radius:6px;padding:2px 8px}
+.plan .desc{margin:16px 0 18px;font-size:15.5px;color:var(--muted)}
+.plan .ticks{margin:0 0 22px}
+.plan .ticks li{font-size:15px}
+.checkout{margin-top:auto;border-top:1px dashed #D3C7B4;padding-top:18px}
+.slot{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:12px;background:var(--sage);color:#FBF8F2;font-weight:600;font-size:16px;text-decoration:none;transition:background .18s,transform .18s}
+.slot:hover{background:var(--sage-d);transform:translateY(-1px)}
+.slot .pp{font-family:var(--serif);font-style:italic;font-weight:700}
+.pay-note{margin:10px 0 0;font-size:13px;color:var(--muted);text-align:center;line-height:1.45}
+.slot-tag{display:block;text-align:center;font-family:var(--mono);font-size:11px;color:#8A8077;margin-top:8px;letter-spacing:.02em}
+.paystrip{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.paystrip div{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14.5px}
+.alt .paystrip div{background:var(--bg)}
+.paystrip b{display:block;font-size:15px}
+.paystrip svg{flex:none;margin-top:2px}
+
+/* scope */
+.scope{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 22px}
+.scope .card{padding:22px 24px}
+.scope h3{font-size:18px;font-family:var(--sans);font-weight:600;margin-bottom:8px}
+.scope p{font-size:15.5px;color:var(--muted);margin:0}
+
+/* white label */
+.wl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wl .card{padding:22px}
+.wl h3{font-size:18px;margin-bottom:8px}
+.wl p{font-size:15px;color:var(--muted);margin:0}
+.pilot-price{margin-top:12px!important;padding-top:10px;border-top:1px dashed #D3C7B4;color:var(--ink)!important;font-size:14.5px!important}
+.pilot-price b{color:var(--sage-d)}
+.wl .q{font-size:13px;color:var(--terra-d);font-weight:600;margin-bottom:6px}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;transition:border-color .2s}
+.alt details{background:var(--bg)}
+details:hover{border-color:#D3C7B4}
+details[open]{border-color:#CFDCD2}
+summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:600;font-size:17px;display:flex;justify-content:between;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary .plus{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sand);position:relative;transition:transform .25s,background .2s}
+summary .plus::before,summary .plus::after{content:"";position:absolute;background:var(--ink);left:50%;top:50%;transform:translate(-50%,-50%)}
+summary .plus::before{width:12px;height:2px}
+summary .plus::after{width:2px;height:12px;transition:transform .25s}
+details[open] summary .plus{transform:rotate(180deg);background:var(--sage-bg)}
+details[open] summary .plus::after{transform:translate(-50%,-50%) scaleY(0)}
+details .ans{padding:0 22px 20px;color:var(--muted);font-size:16px}
+details .ans p{margin:0}
+
+/* closing */
+.close{background:var(--ink);color:#F5F1E8;border-radius:24px;padding:60px 48px;text-align:center}
+.close h2{color:#F5F1E8;margin-bottom:14px}
+.close p{color:#CFC6BA;max-width:58ch;margin:0 auto 28px;font-size:18px}
+.close .cta-row{justify-content:center;margin:0}
+.close .link{color:#D9E4DB;border-color:rgba(217,228,219,.4)}
+.close .btn-primary{background:#7E9C88;color:#1f1c1a}
+.close .btn-primary:hover{background:#8FAE99}
+
+.paybar{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 26px;margin-bottom:26px}
+.paybar-text b{display:block;font-family:var(--serif);font-weight:500;font-size:18px;color:var(--ink)}
+.paybar-text span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.paylogos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.paylogos li{height:56px;min-width:84px;padding:0 16px;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.paylogos img{display:block;width:auto;object-fit:contain}
+.paylogos img[alt="Visa"]{height:20px}
+.paylogos img[alt="Mastercard"]{height:32px}
+.paylogos img[alt="American Express"]{height:40px}
+.paylogos img[alt="Apple Pay"]{height:28px}
+.paylogos img[alt="PayPal"]{height:24px}
+@media (max-width:640px){
+  .paybar{flex-direction:column;align-items:flex-start;padding:18px}
+  .paylogos{width:100%;justify-content:center;gap:8px}
+  .paylogos li{height:50px;min-width:0;flex:1 1 28%;padding:0 10px}
+  .paylogos img[alt="Visa"]{height:17px}
+  .paylogos img[alt="Mastercard"]{height:28px}
+  .paylogos img[alt="American Express"]{height:36px}
+  .paylogos img[alt="Apple Pay"]{height:25px}
+  .paylogos img[alt="PayPal"]{height:21px}
+}
+footer{padding:36px 0 44px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.disclaimer{margin-top:36px;padding:16px 20px;border-radius:12px;background:var(--terra-bg);border:1px solid #E8D3C6;color:#6E4A37;font-size:14.5px}
+
+/* mobile sticky cta */
+.mbar{display:none}
+
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .grid3,.arts,.plans,.wl{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps li::after{display:none}
+  .intake{grid-template-columns:1fr}
+  .nav{display:none}
+  .hdr .wrap{justify-content:space-between}
+}
+@media (max-width:640px){
+  body{font-size:16px;padding-bottom:78px}
+  .wrap{padding:0 18px}
+  section{padding:56px 0}
+  .hero{padding:36px 0 32px}
+  .hdr .wrap{height:62px}
+  .brand{font-size:16px}
+  .hdr .btn{padding:8px 14px;font-size:14px;min-height:40px;white-space:nowrap}
+  .hdr .lbl-d{display:none}
+  .hdr .lbl-m{display:inline}
+  .cta-row{flex-direction:column;align-items:stretch}
+  .cta-row .btn{width:100%}
+  .cta-row .link{text-align:center;align-self:center;border:0}
+  .proof-body{grid-template-columns:1fr}
+  .mini + .mini{border-left:0;border-top:1px solid var(--line)}
+  .proof-top{flex-wrap:wrap}
+  .grid3,.arts,.plans,.wl,.grid2,.scope,.steps,.paystrip{grid-template-columns:1fr}
+  .fields{grid-template-columns:1fr}
+  .ba{grid-template-columns:1fr}
+  .ba[data-view="compare"] .ba-col + .ba-col{margin-top:0}
+  .ba[data-view="before"] .ba-col ul,.ba[data-view="after"] .ba-col ul{grid-template-columns:1fr}
+  .ba-tools{justify-content:center}
+  .badge{white-space:normal;text-align:center;line-height:1.35}
+  .proof-top .badge{white-space:nowrap}
+  .diagram{padding:20px 16px}
+  .diagram .d-only{display:none}
+  .diagram .m-only{display:block}
+  .close{padding:44px 22px;border-radius:20px}
+  .plan.featured{order:-1}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(245,241,232,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);gap:10px;align-items:center;transform:translateY(110%);transition:transform .3s}
+  .mbar.show{transform:translateY(0)}
+  .mbar .btn{flex:1}
+  .mbar a.s{font-size:14px;font-weight:600;color:var(--sage-d);text-decoration:none;white-space:nowrap;padding:0 6px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 4h6M3 8h10M3 12h6" stroke="#FBF8F2" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="4" r="1.6" fill="#FBF8F2"/><circle cx="11" cy="12" r="1.6" fill="#FBF8F2"/></svg></span>AI Workflows &amp; Guardrails</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#sample">Before &amp; after</a>
+      <a href="#deliverables">Deliverables</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#agencies">For agencies</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#pricing"><span class="lbl-d">Start with an Entry Audit</span><span class="lbl-m">Entry Audit</span></a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">AI workflow redesign for small teams</p>
+      <h1>Turn one messy workflow into an AI-ready process, <em>with guardrails.</em></h1>
+      <p class="sub">AI can do a lot more than most teams use it for. The missing piece is usually the workflow itself. We map how one process works today, redesign it so an AI agent handles the routine steps, and write the rules that keep your people in control. Async, no meetings, one workflow at a time.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pricing">Start with an Entry Audit</a>
+        <a class="link" href="#sample">See a before &amp; after sample ↓</a>
+      </div>
+      <p class="secure-hero">Secure checkout via Debit/Credit Card, Apple Pay, or PayPal</p>
+      <ul class="trustline">
+        <li>Pause anytime</li>
+        <li>Human approval built into every design</li>
+        <li>Delivered in writing</li>
+      </ul>
+      <p class="small lang">Also available in Arabic · <span class="ar" lang="ar" dir="rtl">متاح بالعربية</span></p>
+    </div>
+
+    <aside class="proof" aria-label="Preview of the illustrative before and after sample">
+      <div class="proof-top"><b>Sample delivery · support &amp; lead triage</b><span class="badge">Illustrative sample</span></div>
+      <div class="proof-body">
+        <div class="mini before">
+          <h4>Before · manual</h4>
+          <ol>
+            <li>Message arrives (email, form, chat)</li>
+            <li>Waits in shared inbox</li>
+            <li>Whoever opens it decides</li>
+            <li>Reply written from scratch</li>
+            <li>Forwarded informally, sometimes missed</li>
+          </ol>
+        </div>
+        <div class="mini after">
+          <h4>After · AI-assisted</h4>
+          <ol>
+            <li>Agent classifies: category, language, urgency</li>
+            <li>Routine reply drafted from answer library</li>
+            <li class="gate">Person reviews &amp; approves</li>
+            <li>Human sends the reply</li>
+            <li>Decision logged for weekly review</li>
+          </ol>
+        </div>
+      </div>
+      <div class="proof-foot"><span class="muted">Example workflow, not a client case study.</span><a class="link" href="#deliverables">6 artifacts ↓</a></div>
+    </aside>
+  </div>
+</section>
+
+<!-- BEFORE AFTER -->
+<section id="sample" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Proof of work</p>
+      <h2>See what a delivery looks like</h2>
+      <p class="lead">Here is an illustrative sample for a common workflow: <strong>inbound customer support and lead triage</strong> at a small B2B business.</p>
+    </div>
+
+    <div class="ba-tools">
+      <div class="seg" role="group" aria-label="Choose comparison view">
+        <button type="button" data-view="before" aria-pressed="false">Before</button>
+        <button type="button" data-view="compare" aria-pressed="true">Side by side</button>
+        <button type="button" data-view="after" aria-pressed="false">After</button>
+      </div>
+      <span class="badge">Illustrative sample — example workflow, not a client case study</span>
+    </div>
+
+    <div class="ba" id="ba" data-view="compare">
+      <div class="ba-col before">
+        <header><span class="tag">BEFORE</span><h3>Manual triage</h3></header>
+        <ul>
+          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Messages from email, web forms, and chat wait in one shared inbox</li>
+          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Whoever opens a message decides what it is</li>
+          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Replies written from scratch or copied from old emails</li>
+          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Sales and billing items forwarded informally and sometimes missed</li>
+          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>No record of why decisions were made</li>
+        </ul>
+      </div>
+      <div class="ba-col after">
+        <header><span class="tag">AFTER</span><h3>AI-agent assisted, human-approved</h3></header>
+        <ul>
+          <li><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Every message is classified by category, language, and urgency</li>
+          <li><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Routine replies drafted from an approved answer library</li>
+          <li><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Sales inquiries drafted with a lead summary for the sales owner</li>
+          <li><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Billing, refunds, complaints, and unclear items routed to a named person</li>
+          <li><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>A person approves every customer-facing reply</strong></li>
+          <li><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Every decision logged for weekly review</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="incl">
+      <b>What's included in the sample delivery:</b>
+      <span class="chip">current-state map</span><span class="chip">redesigned workflow</span><span class="chip">SOP</span><span class="chip">agent prompt &amp; output format</span><span class="chip">weekly evals checklist</span><span class="chip">guardrails policy sheet</span>
+    </div>
+
+    <!-- workflow diagram -->
+    <div class="diagram">
+      <h3>The guarded workflow, step by step</h3>
+      <p class="small">From the illustrative sample: the agent drafts and routes; a named person approves; every decision is logged.</p>
+
+      <svg class="d-only" viewBox="0 0 1100 470" role="img" aria-label="Workflow diagram: before, inbound messages wait in a shared inbox, a person decides, replies are written from scratch, items are forwarded informally, with no record. After, the agent classifies and drafts, a human approval gate reviews, a person sends, and the decision is logged; sensitive items go straight to a named person.">
+        <defs>
+          <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B07454"/></marker>
+          <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5C7A67"/></marker>
+        </defs>
+        <!-- BEFORE row -->
+        <text x="0" y="22" font-family="IBM Plex Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#8E5A3E">BEFORE · MANUAL TRIAGE</text>
+        <g font-family="IBM Plex Sans" font-size="14.5" fill="#2C2825" text-anchor="middle">
+          <rect x="0" y="40" width="180" height="64" rx="12" fill="#F5EAE3" stroke="#E0C5B5"/>
+          <text x="90" y="67">Messages arrive</text><text x="90" y="87" font-size="12.5" fill="#5E5750">email · forms · chat</text>
+          <rect x="230" y="40" width="180" height="64" rx="12" fill="#FBF8F2" stroke="#E3DACB"/>
+          <text x="320" y="67">Shared inbox</text><text x="320" y="87" font-size="12.5" fill="#5E5750">messages wait</text>
+          <rect x="460" y="40" width="180" height="64" rx="12" fill="#FBF8F2" stroke="#E3DACB"/>
+          <text x="550" y="67">Whoever opens it</text><text x="550" y="87" font-size="12.5" fill="#5E5750">decides what it is</text>
+          <rect x="690" y="40" width="180" height="64" rx="12" fill="#FBF8F2" stroke="#E3DACB"/>
+          <text x="780" y="67">Reply from scratch</text><text x="780" y="87" font-size="12.5" fill="#5E5750">or copied old email</text>
+          <rect x="920" y="40" width="180" height="64" rx="12" fill="#FBF8F2" stroke="#B07454" stroke-dasharray="5 4"/>
+          <text x="1010" y="67">Informal forward</text><text x="1010" y="87" font-size="12.5" fill="#8E5A3E">sometimes missed · no log</text>
+        </g>
+        <g stroke="#B07454" stroke-width="1.8">
+          <line x1="182" y1="72" x2="226" y2="72" marker-end="url(#a1)"/>
+          <line x1="412" y1="72" x2="456" y2="72" marker-end="url(#a1)"/>
+          <line x1="642" y1="72" x2="686" y2="72" marker-end="url(#a1)"/>
+          <line x1="872" y1="72" x2="916" y2="72" marker-end="url(#a1)"/>
+        </g>
+
+        <line x1="0" y1="140" x2="1100" y2="140" stroke="#E3DACB"/>
+
+        <!-- AFTER -->
+        <text x="0" y="176" font-family="IBM Plex Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#496352">AFTER · AI-AGENT ASSISTED, HUMAN-APPROVED</text>
+        <g font-family="IBM Plex Sans" font-size="14.5" fill="#2C2825" text-anchor="middle">
+          <rect x="0" y="250" width="150" height="70" rx="12" fill="#EBF1EC" stroke="#CFDCD2"/>
+          <text x="75" y="280">Message arrives</text><text x="75" y="300" font-size="12.5" fill="#5E5750">any channel</text>
+
+          <rect x="200" y="250" width="180" height="70" rx="12" fill="#FBF8F2" stroke="#CFDCD2"/>
+          <text x="290" y="274">AI agent classifies</text><text x="290" y="294" font-size="12.5" fill="#5E5750">category · language</text><text x="290" y="309" font-size="12.5" fill="#5E5750">· urgency</text>
+
+          <rect x="430" y="196" width="190" height="70" rx="12" fill="#FBF8F2" stroke="#CFDCD2"/>
+          <text x="525" y="224">Draft reply</text><text x="525" y="244" font-size="12.5" fill="#5E5750">from approved answer library</text>
+
+          <rect x="430" y="320" width="190" height="70" rx="12" fill="#FBF8F2" stroke="#CFDCD2"/>
+          <text x="525" y="348">Sensitive or unclear</text><text x="525" y="368" font-size="12.5" fill="#5E5750">billing · refunds · complaints</text>
+
+          <!-- approval gate -->
+          <rect x="670" y="196" width="190" height="70" rx="12" fill="#5C7A67"/>
+          <text x="765" y="224" fill="#FBF8F2" font-weight="600">Human approval gate</text><text x="765" y="244" font-size="12.5" fill="#EBF1EC">named person reviews</text>
+
+          <rect x="670" y="320" width="190" height="70" rx="12" fill="#EBF1EC" stroke="#5C7A67"/>
+          <text x="765" y="348" font-weight="600">Named person</text><text x="765" y="368" font-size="12.5" fill="#5E5750">handles it directly</text>
+
+          <rect x="910" y="196" width="190" height="70" rx="12" fill="#FBF8F2" stroke="#CFDCD2"/>
+          <text x="1005" y="224">Person sends</text><text x="1005" y="244" font-size="12.5" fill="#5E5750">only a human sends replies</text>
+
+          <rect x="910" y="320" width="190" height="70" rx="12" fill="#F5F1E8" stroke="#CFDCD2" stroke-dasharray="5 4"/>
+          <text x="1005" y="348">Logged</text><text x="1005" y="368" font-size="12.5" fill="#5E5750">weekly review</text>
+        </g>
+        <g stroke="#5C7A67" stroke-width="1.8" fill="none">
+          <line x1="152" y1="285" x2="196" y2="285" marker-end="url(#a2)"/>
+          <path d="M380 272 C 405 272, 405 231, 426 231" marker-end="url(#a2)"/>
+          <path d="M380 298 C 405 298, 405 355, 426 355" marker-end="url(#a2)"/>
+          <line x1="622" y1="231" x2="666" y2="231" marker-end="url(#a2)"/>
+          <line x1="622" y1="355" x2="666" y2="355" marker-end="url(#a2)"/>
+          <line x1="862" y1="231" x2="906" y2="231" marker-end="url(#a2)"/>
+          <path d="M1005 268 L1005 316" marker-end="url(#a2)"/>
+          <path d="M862 355 L906 355" marker-end="url(#a2)"/>
+        </g>
+        <text x="404" y="222" font-family="IBM Plex Sans" font-size="12" fill="#496352" text-anchor="middle">routine</text>
+        <text x="404" y="372" font-family="IBM Plex Sans" font-size="12" fill="#496352" text-anchor="middle">sensitive</text>
+        <g font-family="IBM Plex Sans" font-size="13" fill="#5E5750">
+          <rect x="670" y="420" width="14" height="14" rx="4" fill="#5C7A67"/><text x="692" y="432">Human approval checkpoint</text>
+          <rect x="880" y="420" width="14" height="14" rx="4" fill="#F5F1E8" stroke="#5C7A67" stroke-dasharray="3 2"/><text x="902" y="432">Recorded for review</text>
+        </g>
+      </svg>
+
+      <svg class="m-only" viewBox="0 0 340 760" role="img" aria-label="Mobile workflow diagram comparing before manual triage with the after guarded workflow where a human approves every reply.">
+        <defs>
+          <marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B07454"/></marker>
+          <marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5C7A67"/></marker>
+        </defs>
+        <text x="0" y="16" font-family="IBM Plex Sans" font-size="12" font-weight="700" letter-spacing="1.4" fill="#8E5A3E">BEFORE · MANUAL TRIAGE</text>
+        <g font-family="IBM Plex Sans" font-size="14" fill="#2C2825" text-anchor="middle">
+          <rect x="40" y="30" width="260" height="44" rx="10" fill="#F5EAE3" stroke="#E0C5B5"/><text x="170" y="57">Messages wait in shared inbox</text>
+          <rect x="40" y="96" width="260" height="44" rx="10" fill="#FBF8F2" stroke="#E3DACB"/><text x="170" y="123">Whoever opens it decides</text>
+          <rect x="40" y="162" width="260" height="44" rx="10" fill="#FBF8F2" stroke="#E3DACB"/><text x="170" y="189">Reply written from scratch</text>
+          <rect x="40" y="228" width="260" height="44" rx="10" fill="#FBF8F2" stroke="#B07454" stroke-dasharray="5 4"/><text x="170" y="255">Informal forward · no record</text>
+        </g>
+        <g stroke="#B07454" stroke-width="1.8">
+          <line x1="170" y1="75" x2="170" y2="93" marker-end="url(#m1)"/>
+          <line x1="170" y1="141" x2="170" y2="159" marker-end="url(#m1)"/>
+          <line x1="170" y1="207" x2="170" y2="225" marker-end="url(#m1)"/>
+        </g>
+        <line x1="0" y1="296" x2="340" y2="296" stroke="#E3DACB"/>
+        <text x="0" y="324" font-family="IBM Plex Sans" font-size="12" font-weight="700" letter-spacing="1.4" fill="#496352">AFTER · AI-ASSISTED, HUMAN-APPROVED</text>
+        <g font-family="IBM Plex Sans" font-size="14" fill="#2C2825" text-anchor="middle">
+          <rect x="40" y="338" width="260" height="44" rx="10" fill="#EBF1EC" stroke="#CFDCD2"/><text x="170" y="365">Message arrives</text>
+          <rect x="40" y="404" width="260" height="50" rx="10" fill="#FBF8F2" stroke="#CFDCD2"/><text x="170" y="425">AI agent classifies</text><text x="170" y="443" font-size="12" fill="#5E5750">category · language · urgency</text>
+          <rect x="4" y="484" width="160" height="64" rx="10" fill="#FBF8F2" stroke="#CFDCD2"/><text x="84" y="510">Draft reply</text><text x="84" y="530" font-size="11.5" fill="#5E5750">from answer library</text>
+          <rect x="176" y="484" width="160" height="64" rx="10" fill="#EBF1EC" stroke="#5C7A67"/><text x="256" y="510">Sensitive / unclear</text><text x="256" y="530" font-size="11.5" fill="#5E5750">to a named person</text>
+          <rect x="4" y="578" width="160" height="64" rx="10" fill="#5C7A67"/><text x="84" y="604" fill="#FBF8F2" font-weight="600">Human approval</text><text x="84" y="624" font-size="11.5" fill="#EBF1EC">named person reviews</text>
+          <rect x="4" y="672" width="160" height="50" rx="10" fill="#FBF8F2" stroke="#CFDCD2"/><text x="84" y="702">Person sends</text>
+          <rect x="176" y="672" width="160" height="50" rx="10" fill="#F5F1E8" stroke="#5C7A67" stroke-dasharray="5 4"/><text x="256" y="695">Logged</text><text x="256" y="712" font-size="11.5" fill="#5E5750">weekly review</text>
+        </g>
+        <g stroke="#5C7A67" stroke-width="1.8" fill="none">
+          <line x1="170" y1="383" x2="170" y2="401" marker-end="url(#m2)"/>
+          <path d="M150 454 C150 470, 84 466, 84 481" marker-end="url(#m2)"/>
+          <path d="M190 454 C190 470, 256 466, 256 481" marker-end="url(#m2)"/>
+          <line x1="84" y1="549" x2="84" y2="575" marker-end="url(#m2)"/>
+          <line x1="84" y1="643" x2="84" y2="669" marker-end="url(#m2)"/>
+          <line x1="166" y1="697" x2="173" y2="697" marker-end="url(#m2)"/>
+          <path d="M256 549 C256 640, 300 630, 290 669" marker-end="url(#m2)"/>
+        </g>
+        <text x="120" y="474" font-family="IBM Plex Sans" font-size="11" fill="#496352" text-anchor="middle">routine</text>
+      </svg>
+    </div>
+
+    <div class="cta-row" style="margin-top:28px">
+      <a class="btn btn-primary" href="./before-after-sample-pack.pdf" target="_blank" rel="noopener">View the full 12-page sample (PDF)</a>
+      <span class="small">Full 6-artifact sample pack · illustrative · opens in a new tab</span>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERABLES -->
+<section id="deliverables">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">What you receive</p>
+      <h2>Six written artifacts, ready to use</h2>
+      <p class="lead">Every delivery is written documentation your team can follow. Each artifact is shown in full in the illustrative sample.</p>
+    </div>
+    <div class="arts">
+      <article class="art"><div class="thumb"><svg viewBox="0 0 260 118" aria-hidden="true"><g fill="#FBF8F2" stroke="#D8CDBB"><rect x="90" y="2" width="80" height="20" rx="5"/><rect x="90" y="34" width="80" height="20" rx="5"/><rect x="90" y="66" width="80" height="20" rx="5"/><rect x="20" y="96" width="90" height="20" rx="5"/><rect x="150" y="96" width="90" height="20" rx="5"/></g><g stroke="#B07454" stroke-width="1.5"><line x1="130" y1="22" x2="130" y2="34"/><line x1="130" y1="54" x2="130" y2="66"/><path d="M130 86v5H65v5M130 91h65v5"/></g><g fill="#B07454"><circle cx="150" cy="100" r="3"/></g></svg></div><div class="body"><span class="num">ARTIFACT 01</span><h3>Current-state map</h3><p>How the workflow runs today, with bottlenecks and handoffs marked.</p></div></article>
+      <article class="art"><div class="thumb"><svg viewBox="0 0 260 118" aria-hidden="true"><g fill="#FBF8F2" stroke="#CFDCD2"><rect x="6" y="20" width="66" height="24" rx="6"/><rect x="96" y="20" width="66" height="24" rx="6"/><rect x="186" y="20" width="66" height="24" rx="6" fill="#5C7A67" stroke="#5C7A67"/><rect x="96" y="76" width="66" height="24" rx="6"/><rect x="186" y="76" width="66" height="24" rx="6"/></g><g stroke="#5C7A67" stroke-width="1.5"><line x1="72" y1="32" x2="94" y2="32"/><line x1="162" y1="32" x2="184" y2="32"/><path d="M129 44v32"/><line x1="162" y1="88" x2="184" y2="88"/></g></svg></div><div class="body"><span class="num">ARTIFACT 02</span><h3>Redesigned workflow</h3><p>The AI-agent version, with human-in-the-loop checkpoints at every sensitive step.</p></div></article>
+      <article class="art"><div class="thumb"><svg viewBox="0 0 260 118" aria-hidden="true"><rect x="40" y="4" width="180" height="110" rx="6" fill="#FBF8F2" stroke="#D8CDBB"/><rect x="54" y="16" width="80" height="7" rx="3" fill="#B07454" opacity=".7"/><g fill="#E3DACB"><rect x="72" y="34" width="130" height="6" rx="3"/><rect x="72" y="50" width="120" height="6" rx="3"/><rect x="72" y="66" width="134" height="6" rx="3"/><rect x="72" y="82" width="110" height="6" rx="3"/><rect x="72" y="98" width="124" height="6" rx="3"/></g><g fill="#5C7A67" font-family="IBM Plex Mono" font-size="9"><text x="56" y="41">1</text><text x="56" y="57">2</text><text x="56" y="73">3</text><text x="56" y="89">4</text><text x="56" y="105">5</text></g></svg></div><div class="body"><span class="num">ARTIFACT 03</span><h3>Step-by-step SOP</h3><p>Daily operation, escalation, and change control, written so anyone can follow it.</p></div></article>
+      <article class="art"><div class="thumb"><svg viewBox="0 0 260 118" aria-hidden="true"><rect x="10" y="6" width="116" height="106" rx="6" fill="#FBF8F2" stroke="#D8CDBB"/><rect x="134" y="6" width="116" height="106" rx="6" fill="#EFE8DB" stroke="#D8CDBB"/><g font-family="IBM Plex Mono" font-size="8.5" fill="#5E5750"><text x="20" y="24">ROLE</text><text x="20" y="40">You are an inbound</text><text x="20" y="52">triage assistant…</text><text x="20" y="70">TASKS</text><text x="20" y="86">1. Detect language</text><text x="20" y="98">2. Classify…</text><text x="144" y="24">{</text><text x="152" y="38">"category": …,</text><text x="152" y="52">"urgency": …,</text><text x="152" y="66">"confidence": …,</text><text x="152" y="80">"requires_</text><text x="152" y="92"> human_review"</text><text x="144" y="106">}</text></g></svg></div><div class="body"><span class="num">ARTIFACT 04</span><h3>Agent prompt &amp; output schema</h3><p>A production-ready system prompt and a JSON output format for consistent results.</p></div></article>
+      <article class="art"><div class="thumb"><svg viewBox="0 0 260 118" aria-hidden="true"><rect x="20" y="6" width="220" height="106" rx="6" fill="#FBF8F2" stroke="#D8CDBB"/><line x1="20" y1="28" x2="240" y2="28" stroke="#D8CDBB"/><g fill="#E3DACB"><rect x="32" y="14" width="60" height="6" rx="3"/><rect x="120" y="14" width="40" height="6" rx="3"/><rect x="180" y="14" width="46" height="6" rx="3"/><rect x="32" y="40" width="70" height="6" rx="3"/><rect x="32" y="58" width="64" height="6" rx="3"/><rect x="32" y="76" width="74" height="6" rx="3"/><rect x="32" y="94" width="58" height="6" rx="3"/></g><g fill="none" stroke="#5C7A67" stroke-width="1.6"><rect x="130" y="37" width="12" height="12" rx="3"/><path d="M132 43l3 3 5-6"/><rect x="130" y="55" width="12" height="12" rx="3"/><path d="M132 61l3 3 5-6"/><rect x="130" y="73" width="12" height="12" rx="3"/><rect x="130" y="91" width="12" height="12" rx="3"/><path d="M132 97l3 3 5-6"/></g></svg></div><div class="body"><span class="num">ARTIFACT 05</span><h3>Weekly evals checklist</h3><p>Test cases and checks to confirm the agent keeps behaving as designed.</p></div></article>
+      <article class="art"><div class="thumb"><svg viewBox="0 0 260 118" aria-hidden="true"><path d="M130 6l44 16v34c0 28-18 46-44 56-26-10-44-28-44-56V22z" fill="#EBF1EC" stroke="#5C7A67" stroke-width="1.6"/><path d="M112 58l12 12 24-26" fill="none" stroke="#5C7A67" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g fill="#E3DACB"><rect x="8" y="30" width="50" height="6" rx="3"/><rect x="8" y="52" width="40" height="6" rx="3"/><rect x="202" y="30" width="50" height="6" rx="3"/><rect x="212" y="52" width="40" height="6" rx="3"/></g></svg></div><div class="body"><span class="num">ARTIFACT 06</span><h3>Guardrails policy sheet</h3><p>What the agent may do, must never do, when a human approves, and what gets logged.</p></div></article>
+    </div>
+    <div class="disclaimer"><strong>Please note:</strong> The Agent Guardrails Kit is operational documentation only. It is not technical security testing, penetration testing, or a security audit, and it is not legal, regulatory, or compliance advice.</div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Who it's for</p><h2>Built for two kinds of teams</h2></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>For automation agencies and fractional ops consultants</h3>
+        <p class="muted">You build automations for clients on Make, Zapier, n8n, or custom AI agents. We work behind the scenes as your <strong>white-label delivery partner</strong>: we document the current process, write the redesigned workflow, SOPs, agent prompts, evals, and guardrails, under your brand.</p>
+        <ul class="ticks"><li>Under your brand, delivered to your standards</li><li>Clear written deliverables your clients can follow</li><li>Guardrails documentation for agents that act on client data</li></ul>
+      </div>
+      <div class="card">
+        <h3>For small-business owners and operations leads</h3>
+        <p class="muted">Your team repeats the same steps every day: sorting inbound requests, chasing follow-ups, copying data between tools. We take <strong>one workflow at a time</strong> and turn it into a documented, AI-agent-ready process with clear checkpoints where a person approves.</p>
+        <ul class="ticks"><li>No meetings; everything happens in writing</li><li>One workflow at a time, so changes stay manageable</li><li>Pause anytime</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">How it works</p><h2>Five written steps, one workflow at a time</h2></div>
+    <ol class="steps">
+      <li><b>Tell us about one workflow.</b><span>Fill in a short written intake: what happens today, the tools involved, and who approves what.</span></li>
+      <li><b>We map the “before”.</b><span>You receive a current-state map with bottlenecks and handoffs marked.</span></li>
+      <li><b>We design the “after”.</b><span>You receive the AI-agent redesigned workflow with human-in-the-loop checkpoints, step-by-step SOPs, agent prompts, and an evals checklist.</span></li>
+      <li><b>We add the guardrails.</b><span>A written policy sheet: what the agent may do, what it must never do, when a human must approve, how data is handled, what gets logged, and what to do if something goes wrong.</span></li>
+      <li><b>Review, then move on, or pause.</b><span>You review everything in writing and decide the next step.</span></li>
+    </ol>
+    <div class="async"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>Async by design: no calls required. Questions and feedback are handled in writing.</div>
+  </div>
+</section>
+
+<!-- INPUT GATE -->
+<section class="alt" id="inputs">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Input quality</p><h2>Good output starts with good input</h2><p class="lead">A redesign is only as good as what we know about the workflow today. We collect inputs through a structured written intake, then check them against a 5-point gate before drafting begins.</p></div>
+    <div class="intake">
+      <div class="panel">
+        <h3>Structured async intake</h3>
+        <p class="small">Sent as a written form after you agree to start. You may anonymize everything.</p>
+        <ol class="fields">
+          <li>Workflow name &amp; goal</li><li>Trigger</li><li>Current steps</li><li>Tools</li><li>2 anonymized real examples</li><li>Volume &amp; frequency (optional)</li><li>Named approvers</li><li>Non-negotiable red lines</li><li>Known exceptions</li><li>Definition of Done</li><li>Language &amp; format</li>
+        </ol>
+        <div class="sipoc" aria-label="SIPOC"><span>Suppliers</span><span>→</span><span>Inputs</span><span>→</span><span>Process</span><span>→</span><span>Outputs</span><span>→</span><span>Customers</span></div>
+      </div>
+      <div class="panel">
+        <h3>5-point input completeness gate</h3>
+        <p class="small">We do not start drafting until all five checks pass. If something is missing, we send one short written list of questions.</p>
+        <ol class="gate">
+          <li><div><b>Scope is one workflow</b><span>One workflow named, with a clear start (trigger) and end (output).</span></div></li>
+          <li><div><b>Current steps are traceable</b><span>Steps are listed in order with who does each; we can draw the “before” map without guessing.</span></div></li>
+          <li><div><b>Tools are known</b><span>Every tool the workflow touches is named.</span></div></li>
+          <li><div><b>Real examples received</b><span>Two anonymized real input/output examples (or the closest you can share).</span></div></li>
+          <li><div><b>Control &amp; acceptance defined</b><span>Named approvers, red lines, and a Definition of Done are written down.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Pricing &amp; low-risk entry</p><h2>Start small. Continue only if it helps.</h2><p class="lead">Begin by viewing the full sample for free, then start with a fixed-scope Entry Audit for one workflow.</p></div>
+    <div class="ladder" aria-label="Entry ladder">
+      <span class="st free">1 · View the full sample · Free</span><span class="arr">→</span>
+      <span class="st">2 · Entry Audit · one workflow</span><span class="arr">→</span>
+      <span class="st">3 · Monthly Subscription · pause anytime</span>
+    </div>
+    <div class="plans">
+      <div class="plan featured">
+        <span class="flag">Start here</span>
+        <span class="step">STEP 2 · ONE-TIME</span>
+        <h3>Entry Audit</h3>
+        <div class="price">$249<small>one-time</small></div>
+        <p class="desc">Review of one workflow: current-state map and top improvement opportunities.</p>
+        <ul class="ticks"><li>Small, fixed scope</li><li>Async, handled in writing</li><li>Credited in full toward the first subscription month if you upgrade within 30 days</li></ul>
+        <div class="checkout">
+          <a class="slot" href="https://www.paypal.com/ncp/payment/XV5PKLKWPEHFN" data-paypal-slot="entry-audit"><span class="pp">PayPal</span> · Checkout</a>
+          <p class="pay-note secure">Secure checkout via Debit/Credit Card, Apple Pay, or PayPal</p>
+          <p class="pay-note">PayPal &amp; card guest checkout · no PayPal account required to pay by card</p>
+        </div>
+      </div>
+      <div class="plan">
+        <span class="step">STEP 3 · MONTHLY</span>
+        <h3>Monthly Subscription</h3>
+        <div class="price">$490<small>/ month</small></div>
+        <span class="draft">Founding Client Rate</span>
+        <p class="desc">AI Process Rework + Guardrails for that workflow. One workflow at a time, delivered in writing.</p>
+        <ul class="ticks"><li>Current-state map and redesigned workflow</li><li>SOPs, agent prompts, evals checklist</li><li>Async · pause anytime</li></ul>
+        <div class="checkout">
+          <a class="slot" href="https://www.paypal.com/ncp/payment/QECA2J4T5MEYU" data-paypal-slot="monthly-subscription"><span class="pp">PayPal</span> · Checkout</a>
+          <p class="pay-note secure">Secure checkout via Debit/Credit Card, Apple Pay, or PayPal</p>
+          <p class="pay-note">PayPal &amp; card guest checkout · no PayPal account required to pay by card</p>
+        </div>
+      </div>
+      <div class="plan">
+        <span class="step">ADD-ON · FIXED PRICE</span>
+        <h3>Standalone Agent Guardrails Kit</h3>
+        <div class="price">$349<small>one-time</small></div>
+        <p class="desc">Written operational policy pack. Standalone or bundled.</p>
+        <ul class="ticks"><li>Allowed and forbidden actions</li><li>Approval gates and data rules</li><li>Logging template and incident checklist</li></ul>
+        <div class="checkout">
+          <a class="slot" href="https://www.paypal.com/ncp/payment/7LKHG75FY5BZ8" data-paypal-slot="guardrails-kit"><span class="pp">PayPal</span> · Checkout</a>
+          <p class="pay-note secure">Secure checkout via Debit/Credit Card, Apple Pay, or PayPal</p>
+          <p class="pay-note">PayPal &amp; card guest checkout · no PayPal account required to pay by card</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="paystrip">
+      <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5C7A67" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg><span><b>Card or PayPal</b>Direct PayPal payment buttons or links. Card payment works as a guest.</span></div>
+      <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5C7A67" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Agree first, pay second</b>Payment details are sent only after you have agreed to go ahead.</span></div>
+      <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5C7A67" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg><span><b>Prices in USD</b>Optional English/Arabic bilingual delivery.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCOPE -->
+<section class="alt" id="scope">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Transparent scope</p><h2>Clear scope and acceptance, agreed in writing</h2></div>
+    <div class="scope">
+      <div class="card"><h3>Scope</h3><p>We design and document one workflow at a time. We do not build, host, or operate your automations unless separately agreed. We do not promise specific time or cost savings.</p></div>
+      <div class="card"><h3>Definition of Done</h3><p>Every deliverable listed in scope is delivered; each step in the redesigned workflow names who does it; every customer-facing or sensitive step has a named human approver unless you decide otherwise in writing; the evals checklist includes test cases drawn from your own examples; you confirm in writing that the delivery matches the agreed Definition of Done.</p></div>
+      <div class="card"><h3>Revisions</h3><p>One consolidated round of written revisions per workflow, requested within 7 days of delivery, covering changes within the agreed scope. New workflows or added scope are quoted separately.</p></div>
+      <div class="card"><h3>Confidentiality &amp; data minimization</h3><p>Your information is used only for the engagement. You may send anonymized or redacted data, and we ask only for what the workflow needs.</p></div>
+      <div class="card"><h3>Human review</h3><p>Every deliverable gets a human review before delivery.</p></div>
+      <div class="card"><h3>Pause anytime</h3><p>You can pause the subscription anytime, with no long-term lock-in.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENCIES -->
+<section id="agencies">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">White-label for agencies</p><h2>Your brand. Your client. Our written delivery.</h2><p class="lead">For automation agencies and fractional operations consultants: written commitments for the three things partners worry about most: losing their client, leaking client data, and extra work for their team.</p></div>
+    <div class="wl">
+      <div class="card"><p class="q">“Will you approach my client?”</p><h3>Zero client poaching</h3><p>We never contact the partner's end clients directly, and we are not named to them unless the partner chooses.</p></div>
+      <div class="card"><p class="q">“Is my client's data safe?”</p><h3>NDA-friendly</h3><p>We are willing to sign the partner's NDA; client data is used only for the engagement; anonymized inputs are accepted.</p></div>
+      <div class="card"><p class="q">“Will it look like my work?”</p><h3>Their brand</h3><p>Deliverables are prepared in the agency's template, tone, and branding.</p></div>
+      <div class="card"><p class="q">“Will it cost my team time?”</p><h3>Async handoff</h3><p>The partner sends the intake; we return drafts; the partner reviews and forwards. No meetings required.</p></div>
+      <div class="card"><p class="q">“Can I trust the quality?”</p><h3>Pilot first</h3><p>One workflow for one client, judged on the delivered artifacts, before any ongoing arrangement.</p><p class="pilot-price"><b>White-Label Agency Pilot:</b> $349 for 1 full client workflow</p></div>
+      <div class="card"><p class="q">“What about guardrails claims?”</p><h3>Clear limits</h3><p>Guardrails are operational documentation, not security testing or legal advice.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head center"><p class="eyebrow">FAQ</p><h2>Common questions</h2></div>
+    <div class="faq">
+      <details open><summary>Do we need to have meetings or calls?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>No. The whole process is asynchronous and handled in writing. If you prefer a call, we can discuss it, but it is never required.</p></div></details>
+      <details><summary>What does “one workflow at a time” mean?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>We focus on a single workflow until it is mapped, redesigned, and delivered. Then you choose whether to start the next one or pause.</p></div></details>
+      <details><summary>Can I pause the subscription?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>Yes. You can pause anytime.</p></div></details>
+      <details><summary>Do you build the automations for us?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>Our core service is designing and documenting the workflow: maps, SOPs, prompts, evals, and guardrails. Implementation can be discussed separately or handled by your automation partner.</p></div></details>
+      <details><summary>What are the guardrails, exactly?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>A written operational policy for your AI agent: allowed and forbidden actions, human-approval gates, data handling rules, a logging template, and an incident checklist.</p></div></details>
+      <details><summary>Are the guardrails a security test or legal advice?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>No. The Agent Guardrails Kit is operational documentation only. It is not technical security testing or penetration testing, and it is not legal or compliance advice. For those needs, please consult qualified security professionals or legal counsel.</p></div></details>
+      <details><summary>Will the AI send messages to our customers on its own?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>Our designs keep a person in the loop for customer-facing actions: drafts are reviewed and approved by a human before sending, unless you explicitly decide otherwise for specific low-risk steps.</p></div></details>
+      <details><summary>How do we pay?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>By card or PayPal, through a direct PayPal payment button or payment link. You can pay by card as a guest, so no PayPal account is required for card payment. Payment details are sent only after you have agreed to go ahead.</p></div></details>
+      <details><summary>Can you deliver in Arabic?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>Yes, bilingual English/Arabic delivery is available on request.</p></div></details>
+      <details><summary>Do you work with agencies under their own brand?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>Yes. We offer white-label delivery for automation agencies and fractional operations consultants.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section>
+  <div class="wrap">
+    <div class="close">
+      <h2>Start with one workflow.</h2>
+      <p>Tell us which process takes the most time from your team. We'll map it, redesign it for AI with clear human checkpoints, and write the guardrails.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pricing">Start with an Entry Audit</a>
+        <a class="link" href="#agencies">Ask about white-label partnership</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap paybar" id="payments">
+    <div class="paybar-text">
+      <b>Accepted &amp; Secure International Payments</b>
+      <span>International cards and PayPal accepted worldwide · Encrypted checkout processed by PayPal</span>
+    </div>
+    <ul class="paylogos" aria-label="Accepted payment methods">
+      <li><img src="./assets/payments/visa.svg" alt="Visa" width="62" height="20" loading="lazy"></li>
+      <li><img src="./assets/payments/mastercard.svg" alt="Mastercard" width="49" height="30" loading="lazy"></li>
+      <li><img src="./assets/payments/amex.svg" alt="American Express" width="40" height="40" loading="lazy"></li>
+      <li><img src="./assets/payments/apple-pay.svg" alt="Apple Pay" width="68" height="28" loading="lazy"></li>
+      <li><img src="./assets/payments/paypal.svg" alt="PayPal" width="90" height="24" loading="lazy"></li>
+    </ul>
+  </div>
+  <div class="wrap">
+    <span>AI Workflows &amp; Guardrails · Async, written delivery</span>
+    <span>Guardrails are operational documentation, not security testing or legal advice.</span>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar" aria-hidden="true">
+  <a class="btn btn-primary" href="#pricing" tabindex="-1">Start with an Entry Audit</a>
+  <a class="s" href="#sample" tabindex="-1">See sample</a>
+</div>
+
+<script>
+(function(){
+  var hdr=document.getElementById('hdr'), mbar=document.getElementById('mbar');
+  function onScroll(){
+    var y=window.scrollY||0;
+    hdr.classList.toggle('scrolled', y>8);
+    if(mbar){ var show=y>window.innerHeight*0.8; mbar.classList.toggle('show',show); mbar.setAttribute('aria-hidden', show?'false':'true');
+      mbar.querySelectorAll('a').forEach(function(a){a.tabIndex=show?0:-1;}); }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var ba=document.getElementById('ba');
+  document.querySelectorAll('.seg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false');});
+      ba.setAttribute('data-view', b.getAttribute('data-view'));
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
