@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>AI Workflows & Guardrails — AI-ready workflows with guardrails</title>
+<title>North Peak Ops — AI Workflows &amp; Guardrails</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2238%22%20height%3D%2238%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2238.5%22%20height%3D%2238.5%22%20rx%3D%2210%22%20fill%3D%22%23FBF8F2%22%20stroke%3D%22%23E3DACB%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M6.5%2030.5%2015.5%2012.5%2021.5%2023.5%2025.5%2017%2033.5%2030.5Z%22%20fill%3D%22%235C7A67%22%2F%3E%3Cpath%20d%3D%22M15.5%2012.5%2018.9%2018.8%2017.2%2017.6%2015.6%2019.2%2013.9%2017.8%2012.2%2019.1Z%22%20fill%3D%22%23FBF8F2%22%2F%3E%3Cpath%20d%3D%22M25.5%2017%2028%2021.2%2026.6%2020.4%2025.5%2021.5%2024.4%2020.5%2023.1%2021.1Z%22%20fill%3D%22%23FBF8F2%22%2F%3E%3Cpath%20d%3D%22M9.5%2030.5%2015.5%2019.5%2021.5%2030.5Z%22%20fill%3D%22%232C2825%22%20opacity%3D%22.22%22%2F%3E%3Ccircle%20cx%3D%2230.5%22%20cy%3D%2210%22%20r%3D%222.6%22%20fill%3D%22%23B07454%22%2F%3E%3C%2Fsvg%3E">
 <style>
 :root{
   --bg:#F5F1E8; --card:#FBF8F2; --ink:#2C2825; --muted:#5E5750; --line:#E3DACB;
@@ -33,11 +34,35 @@ p{margin:0 0 14px}
 .ribbon{background:var(--terra-bg);color:var(--terra-d);font-size:13px;text-align:center;padding:7px 16px;border-bottom:1px solid #E8D3C6;font-weight:500}
 
 /* header */
-.hdr{position:sticky;top:0;z-index:50;background:rgba(245,241,232,.92);backdrop-filter:saturate(120%) blur(10px);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s}
+.hdr{position:sticky;top:0;z-index:90;background:rgba(245,241,232,.92);backdrop-filter:saturate(120%) blur(10px);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s}
 .hdr.scrolled{border-bottom-color:var(--line);box-shadow:0 6px 20px rgba(44,40,37,.04)}
 .hdr .wrap{display:flex;align-items:center;gap:24px;height:70px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:18px;color:var(--ink);text-decoration:none;white-space:nowrap}
-.brand .mark{width:30px;height:30px;border-radius:9px;background:var(--sage);display:grid;place-items:center;flex:none}
+.brand .logo{width:38px;height:38px;flex:none;display:block}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-text b{font-family:var(--serif);font-weight:500;font-size:18px;color:var(--ink)}
+.brand-text small{font-family:var(--sans);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;align-items:center;justify-content:center;padding:0;flex:none;transition:background .2s,border-color .2s}
+.burger:hover{border-color:var(--sage)}
+.burger-box{position:relative;width:20px;height:14px;display:block}
+.burger-box i{position:absolute;left:0;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s ease,opacity .2s ease,top .25s ease}
+.burger-box i:nth-child(1){top:0}.burger-box i:nth-child(2){top:6px}.burger-box i:nth-child(3){top:12px}
+.burger[aria-expanded="true"] .burger-box i:nth-child(1){top:6px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] .burger-box i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] .burger-box i:nth-child(3){top:6px;transform:rotate(-45deg)}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(44,40,37,.28);z-index:70;opacity:0;transition:opacity .25s}
+.drawer-backdrop.open{opacity:1}
+.drawer-backdrop[hidden],.drawer[hidden]{display:none}
+.drawer{position:fixed;left:12px;right:12px;top:calc(var(--hdr-bottom, 72px) + 8px);z-index:80;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px rgba(44,40,37,.14);padding:10px;display:flex;flex-direction:column;gap:2px;transform:translateY(-8px);opacity:0;transition:transform .25s ease,opacity .25s ease;max-height:calc(100vh - 110px);overflow:auto}
+.drawer.open{transform:translateY(0);opacity:1}
+.drawer a{display:block;padding:13px 16px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500;font-size:16.5px;transition:background .18s}
+.drawer a:hover,.drawer a:focus-visible{background:var(--sand)}
+.drawer a.btn{margin-top:8px;color:#FBF8F2;justify-content:center;text-align:center}
+.fbrand{display:flex;align-items:center;gap:12px}
+.fbrand .logo{width:40px;height:40px;flex:none}
+.fbrand b{display:block;font-family:var(--serif);font-weight:500;font-size:17px;color:var(--ink);line-height:1.15}
+.fbrand small{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.fmeta{display:flex;flex-direction:column;gap:4px;text-align:right}
 .nav{display:flex;gap:22px;margin-left:auto}
 .nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500;transition:color .2s}
 .nav a:hover{color:var(--ink)}
@@ -58,6 +83,22 @@ p{margin:0 0 14px}
 :focus-visible{outline:3px solid rgba(92,122,103,.55);outline-offset:3px;border-radius:8px}
 .link{color:var(--sage-d);font-weight:600;text-decoration:none;border-bottom:1.5px solid rgba(92,122,103,.35);transition:border-color .2s}
 .link:hover{border-color:var(--sage-d)}
+
+/* problem -> solution */
+.ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ps-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 26px 22px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
+.ps-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#D3C7B4}
+.ps-label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+.ps-label.problem{color:var(--terra-d)}
+.ps-label.solution{color:var(--sage-d)}
+.ps-problem{font-family:var(--serif);font-size:20px;line-height:1.4;color:var(--ink);margin:0 0 18px;padding-left:14px;border-left:3px solid var(--terra)}
+.ps-solution{margin-top:auto;background:var(--sage-bg);border:1px solid #D5E0D7;border-radius:12px;padding:14px 16px}
+.ps-solution p:last-child{margin:0;font-size:15.5px;color:var(--ink)}
+.ps-bridge{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;padding:24px 28px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.ps-bridge p{margin:0;font-family:var(--serif);font-size:20px;line-height:1.4;max-width:62ch}
+.ps-bridge .btn{flex:none}
+@media (max-width:860px){.ps-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.ps-card{padding:22px 20px 18px}.ps-problem{font-size:18.5px}.ps-bridge{padding:22px 20px}.ps-bridge .btn{width:100%}}
 
 /* hero */
 .hero{padding:64px 0 48px}
@@ -276,7 +317,8 @@ details .ans p{margin:0}
   .paylogos img[alt="PayPal"]{height:21px}
 }
 footer{padding:36px 0 44px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .wrap:not(.paybar){display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+@media (max-width:640px){.fmeta{text-align:left}}
 .disclaimer{margin-top:36px;padding:16px 20px;border-radius:12px;background:var(--terra-bg);border:1px solid #E8D3C6;color:#6E4A37;font-size:14.5px}
 
 /* mobile sticky cta */
@@ -289,6 +331,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .steps li::after{display:none}
   .intake{grid-template-columns:1fr}
   .nav{display:none}
+  .burger{display:inline-flex}
+  .hdr .btn-sm{margin-left:auto}
   .hdr .wrap{justify-content:space-between}
 }
 @media (max-width:640px){
@@ -298,7 +342,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .hero{padding:36px 0 32px}
   .hdr .wrap{height:62px}
   .brand{font-size:16px}
-  .hdr .btn{padding:8px 14px;font-size:14px;min-height:40px;white-space:nowrap}
+  .hdr .btn-sm{display:none}
+  .hdr .wrap{gap:12px}
+  .brand-text b{font-size:17px}
   .hdr .lbl-d{display:none}
   .hdr .lbl-m{display:inline}
   .cta-row{flex-direction:column;align-items:stretch}
@@ -332,7 +378,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 4h6M3 8h10M3 12h6" stroke="#FBF8F2" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="4" r="1.6" fill="#FBF8F2"/><circle cx="11" cy="12" r="1.6" fill="#FBF8F2"/></svg></span>AI Workflows &amp; Guardrails</a>
+    <a class="brand" href="#top" aria-label="North Peak Ops — AI Workflows &amp; Guardrails"><svg class="logo" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false"><rect x="0.75" y="0.75" width="38.5" height="38.5" rx="10" fill="#FBF8F2" stroke="#E3DACB" stroke-width="1.5"/><path d="M6.5 30.5 15.5 12.5 21.5 23.5 25.5 17 33.5 30.5Z" fill="#5C7A67"/><path d="M15.5 12.5 18.9 18.8 17.2 17.6 15.6 19.2 13.9 17.8 12.2 19.1Z" fill="#FBF8F2"/><path d="M25.5 17 28 21.2 26.6 20.4 25.5 21.5 24.4 20.5 23.1 21.1Z" fill="#FBF8F2"/><path d="M9.5 30.5 15.5 19.5 21.5 30.5Z" fill="#2C2825" opacity=".22"/><circle cx="30.5" cy="10" r="2.6" fill="#B07454"/></svg><span class="brand-text"><b>North Peak Ops</b><small>AI Workflows &amp; Guardrails</small></span></a>
     <nav class="nav" aria-label="Main">
       <a href="#sample">Before &amp; after</a>
       <a href="#deliverables">Deliverables</a>
@@ -342,8 +388,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="#pricing"><span class="lbl-d">Start with an Entry Audit</span><span class="lbl-m">Entry Audit</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer"><span class="burger-box" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </div>
 </header>
+
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<nav class="drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" hidden>
+  <a href="#sample">Before &amp; after</a>
+  <a href="#deliverables">Deliverables</a>
+  <a href="#how">How it works</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#agencies">For agencies</a>
+  <a href="#faq">FAQ</a>
+  <a class="btn btn-primary" href="#pricing">Start with an Entry Audit</a>
+</nav>
 
 <main id="top">
 <!-- HERO -->
@@ -352,12 +410,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div>
       <p class="eyebrow">AI workflow redesign for small teams</p>
       <h1>Turn one messy workflow into an AI-ready process, <em>with guardrails.</em></h1>
-      <p class="sub">AI can do a lot more than most teams use it for. The missing piece is usually the workflow itself. We map how one process works today, redesign it so an AI agent handles the routine steps, and write the rules that keep your people in control. Async, no meetings, one workflow at a time.</p>
+      <p class="sub">Stop patching fragile AI automations on top of messy processes. We turn one messy workflow at a time into a documented, AI-native operation with clear operational guardrails — delivered asynchronously with zero meetings.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#pricing">Start with an Entry Audit</a>
         <a class="link" href="#sample">See a before &amp; after sample ↓</a>
       </div>
-      <p class="secure-hero">Secure checkout via Debit/Credit Card, Apple Pay, or PayPal</p>
+      <p class="secure-hero">Secure checkout · Card, Apple Pay &amp; PayPal · Async intake sent right after checkout</p>
       <ul class="trustline">
         <li>Pause anytime</li>
         <li>Human approval built into every design</li>
@@ -392,6 +450,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <div class="proof-foot"><span class="muted">Example workflow, not a client case study.</span><a class="link" href="#deliverables">6 artifacts ↓</a></div>
     </aside>
+  </div>
+</section>
+
+<!-- PROBLEM → SOLUTION -->
+<section id="problems" class="ps">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Sound familiar?</p>
+      <h2>Most AI workflows don't fail on the model. They stall after week two.</h2>
+      <p class="lead">Buying AI tools is easy. Turning them into reliable, low-risk operations your team actually trusts is where most businesses and agencies get stuck.</p>
+    </div>
+    <div class="ps-grid">
+      <article class="ps-card">
+        <p class="ps-label problem">The problem</p>
+        <p class="ps-problem">“Are your AI tools layered on top of messy, undocumented processes — so when an automation breaks, nobody knows why?”</p>
+        <div class="ps-solution"><p class="ps-label solution">How we solve it</p><p>We map your current workflow cleanly first, remove friction and handoff gaps, and redesign it for AI-native execution with step-by-step SOPs anyone on your team can run.</p></div>
+      </article>
+      <article class="ps-card">
+        <p class="ps-label problem">The problem</p>
+        <p class="ps-problem">“Worried an AI agent might send the wrong message, touch sensitive client data, or make a costly mistake without oversight?”</p>
+        <div class="ps-solution"><p class="ps-label solution">How we solve it</p><p>We build clear written operational guardrails — defining exact allowed vs. forbidden actions, human-approval gates, data-handling rules, and a simple incident checklist so you stay in full control.</p></div>
+      </article>
+      <article class="ps-card">
+        <p class="ps-label problem">The problem</p>
+        <p class="ps-problem">“Tired of ad-hoc prompts that produce great results on Monday and unpredictable, unusable output on Tuesday?”</p>
+        <div class="ps-solution"><p class="ps-label solution">How we solve it</p><p>Every redesigned workflow includes structured, reusable prompts paired with a repeatable quality evaluation checklist so outputs stay consistent and easy to audit.</p></div>
+      </article>
+      <article class="ps-card">
+        <p class="ps-label problem">The problem</p>
+        <p class="ps-problem">“Running an automation agency where clients love your builds — but keep asking for SOPs, handoff docs, and safety policies your team hates writing?”</p>
+        <div class="ps-solution"><p class="ps-label solution">How we solve it</p><p>We deliver clean, white-label workflow packs and operational guardrails asynchronously under your brand — zero meetings, predictable turnaround, ready to hand straight to your client.</p></div>
+      </article>
+    </div>
+    <div class="ps-bridge">
+      <p>You don't need another tool or another week of calls. You need one workflow redesigned properly — documented, safeguarded, and ready for your team.</p>
+      <a class="btn btn-primary" href="#sample">Inspect the 6-Artifact Sample ↓</a>
+    </div>
   </div>
 </section>
 
@@ -669,9 +764,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <p class="desc">Review of one workflow: current-state map and top improvement opportunities.</p>
         <ul class="ticks"><li>Small, fixed scope</li><li>Async, handled in writing</li><li>Credited in full toward the first subscription month if you upgrade within 30 days</li></ul>
         <div class="checkout">
-          <a class="slot" href="https://www.paypal.com/ncp/payment/XV5PKLKWPEHFN" data-paypal-slot="entry-audit"><span class="pp">PayPal</span> · Checkout</a>
-          <p class="pay-note secure">Secure checkout via Debit/Credit Card, Apple Pay, or PayPal</p>
-          <p class="pay-note">PayPal &amp; card guest checkout · no PayPal account required to pay by card</p>
+          <a class="slot" href="https://www.paypal.com/ncp/payment/XV5PKLKWPEHFN" data-paypal-slot="entry-audit">Audit One Workflow →</a>
+          <p class="pay-note secure">Secure checkout · Card, Apple Pay &amp; PayPal · Async intake sent right after checkout</p>
         </div>
       </div>
       <div class="plan">
@@ -682,9 +776,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <p class="desc">AI Process Rework + Guardrails for that workflow. One workflow at a time, delivered in writing.</p>
         <ul class="ticks"><li>Current-state map and redesigned workflow</li><li>SOPs, agent prompts, evals checklist</li><li>Async · pause anytime</li></ul>
         <div class="checkout">
-          <a class="slot" href="https://www.paypal.com/ncp/payment/QECA2J4T5MEYU" data-paypal-slot="monthly-subscription"><span class="pp">PayPal</span> · Checkout</a>
-          <p class="pay-note secure">Secure checkout via Debit/Credit Card, Apple Pay, or PayPal</p>
-          <p class="pay-note">PayPal &amp; card guest checkout · no PayPal account required to pay by card</p>
+          <a class="slot" href="https://www.paypal.com/ncp/payment/QECA2J4T5MEYU" data-paypal-slot="monthly-subscription">Start Your First Workflow →</a>
+          <p class="pay-note secure">Secure checkout · Card, Apple Pay &amp; PayPal · Async intake sent right after checkout</p>
         </div>
       </div>
       <div class="plan">
@@ -694,9 +787,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <p class="desc">Written operational policy pack. Standalone or bundled.</p>
         <ul class="ticks"><li>Allowed and forbidden actions</li><li>Approval gates and data rules</li><li>Logging template and incident checklist</li></ul>
         <div class="checkout">
-          <a class="slot" href="https://www.paypal.com/ncp/payment/7LKHG75FY5BZ8" data-paypal-slot="guardrails-kit"><span class="pp">PayPal</span> · Checkout</a>
-          <p class="pay-note secure">Secure checkout via Debit/Credit Card, Apple Pay, or PayPal</p>
-          <p class="pay-note">PayPal &amp; card guest checkout · no PayPal account required to pay by card</p>
+          <a class="slot" href="https://www.paypal.com/ncp/payment/7LKHG75FY5BZ8" data-paypal-slot="guardrails-kit">Get the Guardrails Kit →</a>
+          <p class="pay-note secure">Secure checkout · Card, Apple Pay &amp; PayPal · Async intake sent right after checkout</p>
         </div>
       </div>
     </div>
@@ -787,9 +879,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <li><img src="./assets/payments/paypal.svg" alt="PayPal" width="90" height="24" loading="lazy"></li>
     </ul>
   </div>
-  <div class="wrap">
-    <span>AI Workflows &amp; Guardrails · Async, written delivery</span>
+  <div class="wrap foot-main">
+    <div class="fbrand"><svg class="logo" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false"><rect x="0.75" y="0.75" width="38.5" height="38.5" rx="10" fill="#FBF8F2" stroke="#E3DACB" stroke-width="1.5"/><path d="M6.5 30.5 15.5 12.5 21.5 23.5 25.5 17 33.5 30.5Z" fill="#5C7A67"/><path d="M15.5 12.5 18.9 18.8 17.2 17.6 15.6 19.2 13.9 17.8 12.2 19.1Z" fill="#FBF8F2"/><path d="M25.5 17 28 21.2 26.6 20.4 25.5 21.5 24.4 20.5 23.1 21.1Z" fill="#FBF8F2"/><path d="M9.5 30.5 15.5 19.5 21.5 30.5Z" fill="#2C2825" opacity=".22"/><circle cx="30.5" cy="10" r="2.6" fill="#B07454"/></svg><span><b>North Peak Ops</b><small>AI Workflows &amp; Guardrails</small></span></div>
+    <div class="fmeta">
+    <span>Async, written delivery</span>
     <span>Guardrails are operational documentation, not security testing or legal advice.</span>
+    </div>
   </div>
 </footer>
 
@@ -808,6 +903,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       mbar.querySelectorAll('a').forEach(function(a){a.tabIndex=show?0:-1;}); }
   }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // mobile navigation drawer
+  var burger=document.getElementById('burger'), drawer=document.getElementById('mobile-nav-drawer'), backdrop=document.getElementById('drawer-backdrop');
+  function setDrawer(open){
+    if(open){
+      var hb=hdr.getBoundingClientRect().bottom;
+      document.documentElement.style.setProperty('--hdr-bottom', Math.round(hb)+'px');
+      drawer.hidden=false; backdrop.hidden=false;
+      requestAnimationFrame(function(){ drawer.classList.add('open'); backdrop.classList.add('open'); });
+    }else{
+      drawer.classList.remove('open'); backdrop.classList.remove('open');
+      setTimeout(function(){ if(!drawer.classList.contains('open')){ drawer.hidden=true; backdrop.hidden=true; } }, 260);
+    }
+    burger.setAttribute('aria-expanded', open?'true':'false');
+    burger.setAttribute('aria-label', open?'Close navigation menu':'Open navigation menu');
+  }
+  function drawerOpen(){ return burger.getAttribute('aria-expanded')==='true'; }
+  burger.addEventListener('click', function(e){ e.stopPropagation(); setDrawer(!drawerOpen()); });
+  drawer.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setDrawer(false); }); });
+  backdrop.addEventListener('click', function(){ setDrawer(false); });
+  document.addEventListener('click', function(e){ if(drawerOpen() && !drawer.contains(e.target) && !burger.contains(e.target)) setDrawer(false); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && drawerOpen()){ setDrawer(false); burger.focus(); } });
+  window.addEventListener('resize', function(){ if(drawerOpen() && window.innerWidth>980) setDrawer(false); });
 
   var ba=document.getElementById('ba');
   document.querySelectorAll('.seg button').forEach(function(b){
