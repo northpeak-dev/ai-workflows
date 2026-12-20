@@ -1515,6 +1515,26 @@ footer{
   .btn{white-space:normal;text-align:center}
   .ladder .st{white-space:normal}
 }
+
+/* SMB review copy: hero pain list */
+.hero-pains{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px;max-width:560px}
+.hero-pains li{position:relative;padding:9px 14px 9px 34px;background:var(--ivory);border:1px solid var(--stone);border-radius:10px;font-size:15.5px;line-height:1.5;color:var(--ink-soft)}
+.hero-pains li::before{content:"";position:absolute;left:15px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--terra)}
+.hero-then{margin-top:18px;font-size:17px;line-height:1.65;color:var(--ink);max-width:560px}
+/* Approved SMB pricing: 5 cards, 3 + 2 centered */
+.plans{grid-template-columns:repeat(6,minmax(0,1fr))}
+.plans .plan{grid-column:span 2}
+.plans .plan:nth-child(4){grid-column:2 / span 2}
+.plans .plan:nth-child(5){grid-column:4 / span 2}
+@media (max-width:1080px){
+  .plans{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .plans .plan,.plans .plan:nth-child(4){grid-column:span 2}
+  .plans .plan:nth-child(5){grid-column:2 / span 2}
+}
+@media (max-width:740px){
+  .plans{grid-template-columns:1fr}
+  .plans .plan,.plans .plan:nth-child(4),.plans .plan:nth-child(5){grid-column:auto}
+}
 </style>
 </head>
 <body>
@@ -1526,7 +1546,7 @@ footer{
       <span class="brand-text"><b>North Peak Ops</b><small>AI Workflows &amp; Guardrails</small></span>
     </a>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#problems">Why it stalls</a>
+      <a href="#problems">Common problems</a>
       <a href="#sample">Sample pack</a>
       <a href="#how-it-works">How it works</a>
       <a href="#pricing">Pricing</a>
@@ -1544,7 +1564,7 @@ footer{
 
 <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
 <nav class="drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" hidden>
-  <a href="#problems">Why it stalls</a>
+  <a href="#problems">Common problems</a>
   <a href="#sample">Sample pack</a>
   <a href="#how-it-works">How it works</a>
   <a href="#pricing">Pricing</a>
@@ -1559,9 +1579,15 @@ footer{
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">AI workflow redesign &amp; guardrails</p>
-      <h1>Turn one messy workflow into an AI-ready process, <em>with guardrails.</em></h1>
-      <p class="hero-sub">Stop patching fragile AI automations on top of messy processes. We turn one messy workflow at a time into a documented, AI-native operation with clear operational guardrails — delivered asynchronously with zero meetings.</p>
+      <p class="eyebrow">For small-business owners · US &amp; UK</p>
+      <h1>Are you struggling with the same admin, emails, and follow-ups <em>every single day?</em></h1>
+      <ul class="hero-pains" aria-label="Common small-business problems">
+        <li>Answering the same customer questions again and again, while the real work waits.</li>
+        <li>Follow-ups and quotes that slip through the cracks on busy weeks.</li>
+        <li>Processes that live only in your head, until someone is away or leaves.</li>
+        <li>Wanting AI to help, but worrying it will give customers the wrong answer.</li>
+      </ul>
+      <p class="hero-then"><strong>You don't need another tool to figure out.</strong> We take one of these workflows at a time, map how it runs today, and redesign it so AI handles the routine part while you approve anything important. You get clear step-by-step SOPs, ready-to-use prompts, and written guardrails, all in writing, with no meetings.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#pricing">
           <span>Start Entry Audit — $249</span>
@@ -1641,8 +1667,8 @@ footer{
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow terra">Sound familiar?</p>
-      <h2>Why Most AI Workflows Stall After Week Two</h2>
-      <p class="lead">Buying AI tools is easy. Turning them into reliable, low-risk operations your team actually trusts is where most businesses and agencies get stuck.</p>
+      <h2>The problems small-business owners keep describing</h2>
+      <p class="lead">These are the everyday problems owners talk about in public forums and surveys. Each one is a workflow we can map and redesign, one at a time.</p>
     </div>
 
     <div class="ps-grid">
@@ -1655,14 +1681,14 @@ footer{
             </span>
             <span class="ps-num">01</span>
           </div>
-          <p class="ps-quote">“Are your AI tools layered on top of messy, undocumented processes — so when an automation breaks, nobody knows why?”</p>
+          <p class="ps-quote">“Spending hours every day answering the same customer questions, even though the answers are already on your website?”</p>
         </div>
         <div class="ps-sol">
           <span class="ps-cue sol">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
             How we solve it
           </span>
-          <p>We map your current workflow cleanly first, remove friction and handoff gaps, and redesign it for AI-native execution with step-by-step SOPs anyone on your team can run.</p>
+          <p>We map how those questions arrive and get answered today, then redesign it so routine replies are drafted from your approved answers and anything complex or sensitive comes to you.</p>
         </div>
       </article>
 
@@ -1675,14 +1701,14 @@ footer{
             </span>
             <span class="ps-num">02</span>
           </div>
-          <p class="ps-quote">“Worried an AI agent might send the wrong message, touch sensitive client data, or make a costly mistake without oversight?”</p>
+          <p class="ps-quote">“Losing customers because a follow-up or quote was forgotten when the week got busy?”</p>
         </div>
         <div class="ps-sol">
           <span class="ps-cue sol">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
             How we solve it
           </span>
-          <p>We build clear written operational guardrails — defining exact allowed vs. forbidden actions, human-approval gates, data-handling rules, and a simple incident checklist so you stay in full control.</p>
+          <p>We map your follow-up steps, give every inquiry a named owner and a next-action date, and set up drafted follow-ups that you review and approve before they go out.</p>
         </div>
       </article>
 
@@ -1695,14 +1721,34 @@ footer{
             </span>
             <span class="ps-num">03</span>
           </div>
-          <p class="ps-quote">“Tired of ad-hoc prompts that produce great results on Monday and unpredictable, unusable output on Tuesday?”</p>
+          <p class="ps-quote">“Is everything in your head, so work stalls when you or a key person is away, and handoffs get messy?”</p>
         </div>
         <div class="ps-sol">
           <span class="ps-cue sol">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             How we solve it
           </span>
-          <p>Every redesigned workflow includes structured, reusable prompts paired with a repeatable quality evaluation checklist so outputs stay consistent and easy to audit.</p>
+          <p>We turn that know-how into a current-state map and step-by-step SOPs your team can follow, with clear handoffs and escalation steps.</p>
+        </div>
+      </article>
+
+      <article class="ps-card">
+        <div>
+          <div class="ps-top">
+            <span class="ps-cue prob">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+              The problem
+            </span>
+            <span class="ps-num">04</span>
+          </div>
+          <p class="ps-quote">“Want AI to take routine work off your plate, but worried it will give customers wrong or outdated answers without anyone noticing?”</p>
+        </div>
+        <div class="ps-sol">
+          <span class="ps-cue sol">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            How we solve it
+          </span>
+          <p>We write clear operational guardrails for that workflow: what the AI may and may not do, where a person must approve, how data is handled, and a weekly checklist to test its answers. If different staff give different answers, the same approved answers and SOPs keep replies consistent.</p>
         </div>
       </article>
 
@@ -1713,7 +1759,7 @@ footer{
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               The problem
             </span>
-            <span class="ps-num">04</span>
+            <span class="ps-num">05</span>
           </div>
           <p class="ps-quote">“Running an automation agency where clients love your builds — but keep asking for SOPs, handoff docs, and safety policies your team hates writing?”</p>
         </div>
@@ -1728,7 +1774,7 @@ footer{
     </div>
 
     <div class="ps-bridge">
-      <p>You don't need another tool or another week of calls. You need one workflow redesigned properly — documented, safeguarded, and ready for your team.</p>
+      <p>You don't need to learn every AI tool or sit through a week of calls. Start with one workflow that costs you time, and see it redesigned properly: documented, safeguarded, and ready for you and your team.</p>
       <a class="btn btn-primary" href="#sample">See What a Finished Pack Looks Like</a>
     </div>
   </div>
@@ -2138,16 +2184,38 @@ footer{
     <div class="sec-head">
       <p class="eyebrow">Transparent pricing</p>
       <h2>Start small. Continue only if it helps.</h2>
-      <p class="lead">Inspect the 12-page sample for free, start with a fixed-scope Entry Audit, or jump straight into ongoing workflow redesign with full guardrails.</p>
+      <p class="lead">Inspect the 12-page sample for free, start small with a fixed-scope Starter Pack or Entry Audit, or continue with ongoing workflow redesign with guardrails.</p>
     </div>
 
     <div class="ladder" aria-label="Entry ladder">
       <span class="st free">1 · Inspect Full Sample · Free</span><span class="arr">→</span>
-      <span class="st">2 · Entry Audit · $249 one-time</span><span class="arr">→</span>
-      <span class="st">3 · Monthly Plan · $490/mo · pause anytime</span>
+      <span class="st">2 · Starter Pack · $149 or Entry Audit · $249 one-time</span><span class="arr">→</span>
+      <span class="st">3 · Monthly Plan · $290/mo · pause anytime</span>
     </div>
 
     <div class="plans">
+      <!-- NEW: SMALL-BUSINESS STARTER PACK -->
+      <article class="plan" data-offer="starter-pack">
+        <div class="plan-top">
+          <span class="plan-step">START SMALL · ONE-TIME</span>
+          <span class="badge">Fixed scope</span>
+        </div>
+        <h3>Small-Business Starter Pack</h3>
+        <div class="price"><b>$149</b><small>one-time</small></div>
+        <p class="plan-desc">The complete written redesign of one workflow, for owners who want a small, fixed first step.</p>
+        <ul class="ticks">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>Current-state map + redesigned AI-ready workflow for one workflow</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>Step-by-step SOP and agent prompts</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>Evals checklist to check the output</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>Guardrails summary included</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>100% async delivery in writing — zero meetings</span></li>
+        </ul>
+        <div class="checkout">
+          <a class="slot" href="https://www.paypal.com/ncp/payment/3CU8M86H9462S" data-paypal-slot="starter-pack" data-paypal-amount="149" data-paypal-product="Small-Business Starter Pack — $149 one-time">Order Starter Pack — $149</a>
+          <p class="pay-micro">Secure checkout · Card, Apple Pay &amp; PayPal</p>
+        </div>
+      </article>
+
       <!-- TIER 1: ENTRY AUDIT -->
       <article class="plan">
         <div class="plan-top">
@@ -2175,16 +2243,16 @@ footer{
           <span class="badge sage">Founding Client Rate</span>
         </div>
         <h3>Monthly Subscription</h3>
-        <div class="price"><b>$490</b><small>/ month</small></div>
-        <p class="plan-desc">Complete AI Process Rework + Operational Guardrails for one active workflow at a time, delivered in writing.</p>
+        <div class="price"><b>$290</b><small>/ month</small></div>
+        <p class="plan-desc">Small-business plan: complete AI Process Rework + Operational Guardrails for one workflow per month, delivered in writing.</p>
         <ul class="ticks">
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>Current-state &amp; redesigned AI-native workflow maps</span></li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>Step-by-step SOP, production prompt &amp; JSON schema</span></li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>12-case weekly evals checklist &amp; full Guardrails Sheet</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>Async delivery · one workflow at a time · pause anytime</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>Async delivery · one workflow per month · pause anytime</span></li>
         </ul>
         <div class="checkout">
-          <a class="slot" href="https://www.paypal.com/ncp/payment/QECA2J4T5MEYU" data-paypal-slot="monthly-subscription">Start Monthly Plan — $490/mo</a>
+          <a class="slot" href="https://www.paypal.com/ncp/payment/8XVDDCZQQ7AY4" data-paypal-slot="monthly-subscription" data-paypal-amount="290" data-paypal-product="Monthly Subscription (small-business plan) — $290/month">Start Monthly Plan — $290/mo</a>
           <p class="pay-micro">Secure checkout · Card, Apple Pay &amp; PayPal</p>
         </div>
       </article>
@@ -2196,7 +2264,7 @@ footer{
           <span class="badge">For existing agents</span>
         </div>
         <h3>Standalone Agent Guardrails Kit</h3>
-        <div class="price"><b>$349</b><small>one-time</small></div>
+        <div class="price"><b>$249</b><small>one-time</small></div>
         <p class="plan-desc">Already have an AI agent running? Get a written operational policy pack to put clear boundaries around it.</p>
         <ul class="ticks">
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>Explicit allowed vs. forbidden actions matrix</span></li>
@@ -2204,7 +2272,29 @@ footer{
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>Audit logging template &amp; incident response checklist</span></li>
         </ul>
         <div class="checkout">
-          <a class="slot" href="https://www.paypal.com/ncp/payment/7LKHG75FY5BZ8" data-paypal-slot="guardrails-kit">Order Guardrails Kit — $349</a>
+          <a class="slot" href="https://www.paypal.com/ncp/payment/Z6PNHKUB6LFUL" data-paypal-slot="guardrails-kit" data-paypal-amount="249" data-paypal-product="Standalone Agent Guardrails Kit (small businesses) — $249 one-time">Order Guardrails Kit — $249</a>
+          <p class="pay-micro">Secure checkout · Card, Apple Pay &amp; PayPal</p>
+        </div>
+      </article>
+
+      <!-- NEW: CLIENT-DOCUMENT CHASING PACK -->
+      <article class="plan" data-offer="chasing-pack">
+        <div class="plan-top">
+          <span class="plan-step">BOOKKEEPING PRACTICES · ONE-TIME</span>
+          <span class="badge">Documentation only</span>
+        </div>
+        <h3>Client-Document Chasing Pack</h3>
+        <div class="price"><b>$199</b><small>fixed, one-time</small></div>
+        <p class="plan-desc">For small bookkeeping practices: a written system for chasing clients for missing receipts and statements, ready for your staff or VA to run.</p>
+        <ul class="ticks">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>Current-state map of how chasing happens today</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>Redesigned flow: missing-items list, reminder schedule, and escalation</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>SOP for your team, plus reminder drafts for you to review</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>Weekly checklist and guardrails (AI only drafts; a person approves)</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>Documentation only: we do not send reminders or handle client documents</span></li>
+        </ul>
+        <div class="checkout">
+          <a class="slot" href="https://www.paypal.com/ncp/payment/AMD3NTFP6L9ZW" data-paypal-slot="chasing-pack" data-paypal-amount="199" data-paypal-product="Client-Document Chasing Pack — $199 one-time">Order Chasing Pack — $199</a>
           <p class="pay-micro">Secure checkout · Card, Apple Pay &amp; PayPal</p>
         </div>
       </article>
@@ -2293,6 +2383,14 @@ footer{
       <details>
         <summary>What does “one workflow at a time” mean?<span class="plus" aria-hidden="true"></span></summary>
         <div class="ans"><p>We focus on a single workflow until it is mapped, redesigned, and delivered. Then you choose whether to start the next one or pause.</p></div>
+      </details>
+      <details>
+        <summary>What is the Small-Business Starter Pack?<span class="plus" aria-hidden="true"></span></summary>
+        <div class="ans"><p>A one-time, fixed-scope pack for one workflow: a current-state map, the redesigned workflow, a step-by-step SOP, agent prompts, an evals checklist, and a guardrails summary. It is delivered in writing, with no meetings.</p></div>
+      </details>
+      <details>
+        <summary>What is the Client-Document Chasing Pack?<span class="plus" aria-hidden="true"></span></summary>
+        <div class="ans"><p>A fixed-price written pack for small bookkeeping practices: a current-state map of how client-document chasing happens today, a redesigned flow (missing-items list, reminder schedule, escalation), an SOP, reminder drafts for your review, a weekly checklist, and guardrails. It is documentation only. We do not send reminders or handle client documents.</p></div>
       </details>
       <details>
         <summary>Can I pause the subscription?<span class="plus" aria-hidden="true"></span></summary>
